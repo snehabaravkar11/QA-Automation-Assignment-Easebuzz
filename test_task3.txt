@@ -1,0 +1,41 @@
+1.GET request->
+GET https://jsonplaceholder.typicode.com/posts
+
+Tests (Postman → Tests tab):
+javascript code->
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response is array", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.be.an("array");
+});
+
+2.post request->
+POST https://jsonplaceholder.typicode.com/posts
+Body (JSON)->
+{
+    "title": "Test Title",
+    "body": "Test Body",
+    "userId": 1
+}
+
+javascript code->
+pm.test("Status code is 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Validate response data", function () {
+    var jsonData = pm.response.json();
+    
+    pm.expect(jsonData.title).to.eql("Test Title");
+    pm.expect(jsonData.body).to.eql("Test Body");
+});
+
+3. DELETE /posts/{id}->
+DELETE https://jsonplaceholder.typicode.com/posts/1
+javascript code->
+pm.test("Status code is 200 or 204", function () {
+    pm.expect([200, 204]).to.include(pm.response.code);
+});

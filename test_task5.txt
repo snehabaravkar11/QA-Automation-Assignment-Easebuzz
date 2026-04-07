@@ -1,0 +1,5 @@
+QUE1_answer->
+“I identify flaky tests using data, isolate them to avoid impacting velocity, perform root cause analysis, assign ownership within the team, and implement long-term fixes like stable locators, proper waits, and environment control.”
+
+QUE2_answer->
+“I first stabilize production with a hotfix, then perform root cause analysis to identify gaps in requirements, test coverage, or environment. I strengthen the process by improving test design, increasing automation for critical flows, enforcing release checklists, and ensuring environment parity. I also track defect leakage metrics to continuously improve quality.”
